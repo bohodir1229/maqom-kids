@@ -165,3 +165,21 @@ export async function playDoira(hit: DoiraHit): Promise<void> {
   rings.triggerAttackRelease("C6", 0.2, now + 0.005);
   cleanupLater([rim, rings], 1.5);
 }
+
+export type PitchLevel = "past" | "orta" | "baland";
+
+const PITCH_NOTES: Record<PitchLevel, string> = { past: "C4", orta: "G4", baland: "E5" };
+
+/** Nayga o‘xshash yumshoq bitta nota: past, o‘rta yoki baland */
+export async function playPitch(level: PitchLevel): Promise<void> {
+  const Tone = await loadTone();
+  await Tone.start();
+  const vibrato = new Tone.Vibrato(4.5, 0.08).toDestination();
+  const synth = new Tone.Synth({
+    oscillator: { type: "triangle" },
+    envelope: { attack: 0.05, decay: 0.1, sustain: 0.8, release: 0.4 },
+  }).connect(vibrato);
+  synth.volume.value = -6;
+  synth.triggerAttackRelease(PITCH_NOTES[level], 0.7, Tone.now());
+  cleanupLater([synth, vibrato], 2);
+}

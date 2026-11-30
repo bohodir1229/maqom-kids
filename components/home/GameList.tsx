@@ -1,6 +1,7 @@
 import Link from "next/link";
 import InstrumentIcon from "@/components/instruments/InstrumentIcon";
 import Doiracha from "@/components/mascots/Doiracha";
+import Flower from "@/components/games/Flower";
 import type { ReactNode } from "react";
 
 type Game = {
@@ -12,6 +13,17 @@ type Game = {
 };
 
 const GAMES: Game[] = [
+  {
+    href: "/boychechak",
+    title: "Boychechakni uyg‘ot",
+    subtitle: "Past va baland ovozni toping! · 3–6 yosh · Bepul",
+    color: "bg-pomegranate",
+    art: (
+      <span className="shrink-0 rounded-full bg-cream p-2">
+        <Flower open color="#ffffff" className="h-14 w-14 sm:h-16 sm:w-16" />
+      </span>
+    ),
+  },
   {
     href: "/cholgular",
     title: "Sehrli Cholg‘ular",
