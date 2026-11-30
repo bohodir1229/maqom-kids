@@ -129,3 +129,39 @@ export async function playCheer(): Promise<void> {
   ["C5", "E5", "G5", "C6"].forEach((n, i) => synth.triggerAttackRelease(n, 0.2, now + i * 0.09));
   cleanupLater([synth], 2);
 }
+
+export type DoiraHit = "bum" | "bak";
+
+/** Doira zarbi: "bum" — markazga (past), "bak" — chetga (jarangdor) */
+export async function playDoira(hit: DoiraHit): Promise<void> {
+  const Tone = await loadTone();
+  await Tone.start();
+  const now = Tone.now();
+  if (hit === "bum") {
+    const drum = new Tone.MembraneSynth({
+      pitchDecay: 0.05,
+      octaves: 4,
+      envelope: { attack: 0.001, decay: 0.45, sustain: 0, release: 0.2 },
+    }).toDestination();
+    drum.triggerAttackRelease("C2", 0.4, now);
+    cleanupLater([drum], 1.5);
+    return;
+  }
+  const rim = new Tone.MembraneSynth({
+    pitchDecay: 0.01,
+    octaves: 2,
+    envelope: { attack: 0.001, decay: 0.12, sustain: 0, release: 0.1 },
+  }).toDestination();
+  rim.volume.value = -4;
+  const rings = new Tone.MetalSynth({
+    envelope: { attack: 0.001, decay: 0.25, release: 0.1 },
+    harmonicity: 5.1,
+    modulationIndex: 16,
+    resonance: 5000,
+    octaves: 1.2,
+  }).toDestination();
+  rings.volume.value = -22;
+  rim.triggerAttackRelease("G4", 0.1, now);
+  rings.triggerAttackRelease("C6", 0.2, now + 0.005);
+  cleanupLater([rim, rings], 1.5);
+}
