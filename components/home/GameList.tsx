@@ -2,6 +2,7 @@ import Link from "next/link";
 import InstrumentIcon from "@/components/instruments/InstrumentIcon";
 import Doiracha from "@/components/mascots/Doiracha";
 import Flower from "@/components/games/Flower";
+import LazgiDancer from "@/components/games/LazgiDancer";
 import type { ReactNode } from "react";
 
 type Game = {
@@ -44,6 +45,17 @@ const GAMES: Game[] = [
     art: (
       <span className="shrink-0 rounded-full bg-cream p-2">
         <Doiracha className="h-14 w-14 sm:h-16 sm:w-16" />
+      </span>
+    ),
+  },
+  {
+    href: "/lazgi",
+    title: "Lazgi sehrli raqsi",
+    subtitle: "Zarbni tuting, qiz raqsga tushadi! · 7–12 yosh · Bepul",
+    color: "bg-saffron",
+    art: (
+      <span className="shrink-0 rounded-full bg-cream p-1">
+        <LazgiDancer pose={1} className="h-16 w-16 sm:h-[4.5rem] sm:w-[4.5rem]" />
       </span>
     ),
   },

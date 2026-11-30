@@ -183,3 +183,12 @@ export async function playPitch(level: PitchLevel): Promise<void> {
   synth.triggerAttackRelease(PITCH_NOTES[level], 0.7, Tone.now());
   cleanupLater([synth, vibrato], 2);
 }
+
+/** Lazgi uchun dutorga o‘xshash bitta nota */
+export async function playPluck(note: string, volume = -4): Promise<void> {
+  const Tone = await loadTone();
+  const pluck = new Tone.PluckSynth({ dampening: 3000, resonance: 0.94 }).toDestination();
+  pluck.volume.value = volume;
+  pluck.triggerAttack(note, Tone.now());
+  cleanupLater([pluck], 2);
+}

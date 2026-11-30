@@ -5,7 +5,7 @@
  */
 import { INSTRUMENTS, type InstrumentId } from "@/lib/instruments";
 
-export type MedalId = "cholgular" | "ritm" | "boychechak";
+export type MedalId = "cholgular" | "ritm" | "boychechak" | "lazgi";
 
 export type Medal = { id: MedalId; title: string; game: string; href: string; color: string };
 
@@ -13,6 +13,7 @@ export const MEDALS: Medal[] = [
   { id: "boychechak", title: "Bahor medali", game: "Boychechakni uyg‘ot", href: "/boychechak", color: "#cf3b45" },
   { id: "cholgular", title: "Cholg‘u bilimdoni", game: "Sehrli Cholg‘ular", href: "/cholgular", color: "#b5408a" },
   { id: "ritm", title: "Ritm medali", game: "Chitti gul: Ritm zanjiri", href: "/ritm", color: "#1f9e96" },
+  { id: "lazgi", title: "Lazgi medali", game: "Lazgi sehrli raqsi", href: "/lazgi", color: "#eaa030" },
 ];
 
 export type Rewards = { medals: MedalId[]; cards: InstrumentId[] };
