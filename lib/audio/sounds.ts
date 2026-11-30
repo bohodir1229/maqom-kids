@@ -192,3 +192,20 @@ export async function playPluck(note: string, volume = -4): Promise<void> {
   pluck.triggerAttack(note, Tone.now());
   cleanupLater([pluck], 2);
 }
+
+/** Notalar ketma-ketligini nayga o‘xshash ovozda chaladi; davomiylikni (soniya) qaytaradi */
+export async function playMelody(notes: string[], step = 0.36): Promise<number> {
+  const Tone = await loadTone();
+  await Tone.start();
+  const vibrato = new Tone.Vibrato(4.5, 0.08).toDestination();
+  const synth = new Tone.Synth({
+    oscillator: { type: "triangle" },
+    envelope: { attack: 0.04, decay: 0.1, sustain: 0.75, release: 0.3 },
+  }).connect(vibrato);
+  synth.volume.value = -6;
+  const now = Tone.now();
+  notes.forEach((n, i) => synth.triggerAttackRelease(n, step * 0.9, now + i * step));
+  const total = notes.length * step;
+  cleanupLater([synth, vibrato], total + 1.5);
+  return total;
+}

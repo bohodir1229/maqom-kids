@@ -3,6 +3,7 @@ import InstrumentIcon from "@/components/instruments/InstrumentIcon";
 import Doiracha from "@/components/mascots/Doiracha";
 import Flower from "@/components/games/Flower";
 import LazgiDancer from "@/components/games/LazgiDancer";
+import PieceArt from "@/components/games/PieceArt";
 import type { ReactNode } from "react";
 
 type Game = {
@@ -56,6 +57,17 @@ const GAMES: Game[] = [
     art: (
       <span className="shrink-0 rounded-full bg-cream p-1">
         <LazgiDancer pose={1} className="h-16 w-16 sm:h-[4.5rem] sm:w-[4.5rem]" />
+      </span>
+    ),
+  },
+  {
+    href: "/tanovar",
+    title: "Tanovar pazli",
+    subtitle: "Kuy bo‘laklarini tartib bilan tering! · 8–12 yosh · Bepul",
+    color: "bg-rishton",
+    art: (
+      <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-pomegranate sm:h-[4.5rem] sm:w-[4.5rem]">
+        <PieceArt notes={["D4", "F4", "A4", "G4"]} className="h-10 w-14" />
       </span>
     ),
   },
