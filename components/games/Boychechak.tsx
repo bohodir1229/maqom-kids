@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { playCheer, playPitch, unlockAudio, type PitchLevel } from "@/lib/audio/sounds";
 import { MELODY, PITCH_LABELS } from "@/lib/boychechak";
+import { awardMedal } from "@/lib/rewards";
 import Flower from "./Flower";
 import Nay from "@/components/mascots/Nay";
 import Tanbur from "@/components/mascots/Tanbur";
@@ -55,6 +56,7 @@ export default function Boychechak() {
       setStep(next);
       setMisses(0);
       if (next >= MELODY.length) {
+        awardMedal("boychechak");
         later(() => {
           void playCheer();
           setPhase("done");
@@ -113,6 +115,12 @@ export default function Boychechak() {
           >
             ↻ Yana o‘ynash
           </button>
+          <Link
+            href="/yutuqlar"
+            className="rounded-full bg-saffron px-8 py-4 text-xl font-black text-white shadow-[0_6px_0_rgba(42,35,80,0.3)] active:translate-y-1"
+          >
+            ★ Yutuqlarim
+          </Link>
           <Link
             href="/"
             className="rounded-full bg-white px-8 py-4 text-xl font-black shadow-[0_6px_0_rgba(42,35,80,0.2)] active:translate-y-1"

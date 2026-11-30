@@ -4,7 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { playCheer, playDoira, unlockAudio, type DoiraHit } from "@/lib/audio/sounds";
 import { LEVELS, TEMPOS, extendChain, startChain } from "@/lib/rhythm";
+import { awardMedal } from "@/lib/rewards";
 import Doira from "./Doira";
+import MedalBadge from "@/components/rewards/MedalBadge";
 import HitDots from "./HitDots";
 import Doiracha from "@/components/mascots/Doiracha";
 import Tanbur from "@/components/mascots/Tanbur";
@@ -86,6 +88,7 @@ export default function ChittiGulRitm() {
     if (nextPos === chain.length) {
       setOops(false);
       void playCheer();
+      if (level + 1 >= LEVELS) awardMedal("ritm");
       setPhase(level + 1 >= LEVELS ? "done" : "levelDone");
     }
   }
@@ -127,12 +130,7 @@ export default function ChittiGulRitm() {
         <h2 className="text-4xl font-black text-rishton">Barakalla, ritm ustasi!</h2>
         <p className="text-xl font-bold">Siz {chain.length} zarbli zanjirni yodda saqladingiz!</p>
         <div className="flex flex-col items-center rounded-3xl border-4 border-saffron bg-white px-8 py-5 shadow-[0_6px_0_rgba(42,35,80,0.2)]">
-          <svg viewBox="0 0 64 80" className="h-20 w-16" aria-hidden="true">
-            <path d="M18 0 L32 28 L46 0 Z" fill="#cf3b45" />
-            <path d="M24 0 L32 18 L40 0 Z" fill="#1e63b0" />
-            <circle cx="32" cy="50" r="24" fill="#eaa030" stroke="#c9851f" strokeWidth="4" />
-            <path d="M32 36 l4 9 l10 1 l-7.5 6.5 l2.5 10 l-9 -5.5 l-9 5.5 l2.5 -10 l-7.5 -6.5 l10 -1Z" fill="#fff6d8" />
-          </svg>
+          <MedalBadge color="#1f9e96" />
           <span className="text-lg font-black">Ritm medali</span>
         </div>
         <div className="flex flex-wrap justify-center gap-4">
@@ -143,6 +141,12 @@ export default function ChittiGulRitm() {
           >
             ↻ Yana o‘ynash
           </button>
+          <Link
+            href="/yutuqlar"
+            className="rounded-full bg-saffron px-8 py-4 text-xl font-black text-white shadow-[0_6px_0_rgba(42,35,80,0.3)] active:translate-y-1"
+          >
+            ★ Yutuqlarim
+          </Link>
           <Link
             href="/"
             className="rounded-full bg-white px-8 py-4 text-xl font-black shadow-[0_6px_0_rgba(42,35,80,0.2)] active:translate-y-1"

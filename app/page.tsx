@@ -1,3 +1,4 @@
+import Link from "next/link";
 import IkatBand from "@/components/home/IkatBand";
 import Rosette from "@/components/home/Rosette";
 import MascotTrio from "@/components/home/MascotTrio";
@@ -21,6 +22,12 @@ export default function Home() {
             Maqom <span className="text-pomegranate">Kids</span>
           </span>
         </div>
+        <Link
+          href="/yutuqlar"
+          className="rounded-full bg-white px-4 py-2 text-lg font-black shadow-[0_4px_0_rgba(42,35,80,0.15)] transition hover:-translate-y-0.5"
+        >
+          <span className="text-saffron">★</span> Yutuqlarim
+        </Link>
       </header>
 
       <main className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col items-center gap-10 px-4 py-8">
