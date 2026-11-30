@@ -5,6 +5,7 @@ import Flower from "@/components/games/Flower";
 import LazgiDancer from "@/components/games/LazgiDancer";
 import PieceArt from "@/components/games/PieceArt";
 import KeyIcon from "@/components/shashmaqom/KeyIcon";
+import TrackIcon from "@/components/bastakor/TrackIcon";
 import type { ReactNode } from "react";
 
 type Game = {
@@ -80,6 +81,17 @@ const GAMES: Game[] = [
     art: (
       <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-cream sm:h-[4.5rem] sm:w-[4.5rem]">
         <KeyIcon color="#b5408a" className="h-11 w-11" />
+      </span>
+    ),
+  },
+  {
+    href: "/bastakor",
+    title: "Kichik Bastakor",
+    subtitle: "O‘z etno-miksingizni yarating! · 10–14 yosh · Bepul",
+    color: "bg-turquoise",
+    art: (
+      <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-cream sm:h-[4.5rem] sm:w-[4.5rem]">
+        <TrackIcon id="bit" className="h-11 w-11" />
       </span>
     ),
   },

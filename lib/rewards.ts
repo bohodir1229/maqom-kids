@@ -6,7 +6,7 @@
 import { INSTRUMENTS, type InstrumentId } from "@/lib/instruments";
 import { MAQOMS, type MaqomId } from "@/lib/maqoms";
 
-export type MedalId = "cholgular" | "ritm" | "boychechak" | "lazgi" | "tanovar" | "shashmaqom";
+export type MedalId = "cholgular" | "ritm" | "boychechak" | "lazgi" | "tanovar" | "shashmaqom" | "bastakor";
 
 export type Medal = { id: MedalId; title: string; game: string; href: string; color: string };
 
@@ -17,6 +17,7 @@ export const MEDALS: Medal[] = [
   { id: "lazgi", title: "Lazgi medali", game: "Lazgi sehrli raqsi", href: "/lazgi", color: "#eaa030" },
   { id: "tanovar", title: "Kuy ustasi", game: "Tanovar pazli", href: "/tanovar", color: "#1e63b0" },
   { id: "shashmaqom", title: "Saltanat toji", game: "Shashmaqom Saltanati", href: "/shashmaqom", color: "#2a2350" },
+  { id: "bastakor", title: "Bastakor medali", game: "Kichik Bastakor", href: "/bastakor", color: "#1f9e96" },
 ];
 
 export type Rewards = { medals: MedalId[]; cards: InstrumentId[]; keys: MaqomId[] };
