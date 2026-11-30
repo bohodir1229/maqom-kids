@@ -2,6 +2,7 @@ import IkatBand from "@/components/home/IkatBand";
 import Rosette from "@/components/home/Rosette";
 import MascotTrio from "@/components/home/MascotTrio";
 import AgePicker from "@/components/home/AgePicker";
+import GameList from "@/components/home/GameList";
 
 export default function Home() {
   return (
@@ -36,6 +37,7 @@ export default function Home() {
         </section>
 
         <AgePicker />
+        <GameList />
       </main>
 
       <footer className="relative px-4 pb-4 text-center text-sm font-semibold opacity-70">

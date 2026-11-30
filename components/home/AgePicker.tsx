@@ -75,7 +75,7 @@ export default function AgePicker() {
         className="mx-auto mt-6 min-h-14 max-w-xl rounded-3xl bg-white/80 px-5 py-4 text-center text-lg font-bold"
       >
         {chosen
-          ? `Ajoyib! ${chosen.range} uchun o‘yinlar tez orada shu yerda ochiladi.`
+          ? `Ajoyib! ${chosen.range} uchun o‘yinlar tanlandi. Pastdagi o‘yinni boshlang!`
           : "Qaysi guruhdasiz? Katta tugmani bosing!"}
       </p>
     </section>
