@@ -10,8 +10,11 @@ import PieceArt from "@/components/games/PieceArt";
 import KeyIcon from "@/components/shashmaqom/KeyIcon";
 import TrackIcon from "@/components/bastakor/TrackIcon";
 import { AGE_GROUPS, fitsAge, type AgeGroupId } from "@/lib/ageGroups";
+import { readRewards, serverRewards, starsFor, subscribeRewards, type MedalId } from "@/lib/rewards";
+import StarRow from "@/components/hero/StarRow";
 
 type Game = {
+  id: MedalId;
   href: string;
   title: string;
   subtitle: string;
@@ -25,6 +28,7 @@ const ART = "h-20 w-20 sm:h-24 sm:w-24";
 
 const GAMES: Game[] = [
   {
+    id: "boychechak",
     href: "/boychechak",
     title: "Boychechakni uyg‘ot",
     subtitle: "Past va baland ovoz",
@@ -34,6 +38,7 @@ const GAMES: Game[] = [
     art: <Flower open color="#ffffff" className={ART} />,
   },
   {
+    id: "ritm",
     href: "/ritm",
     title: "Chitti gul",
     subtitle: "Doira zarblarini takrorla",
@@ -43,6 +48,7 @@ const GAMES: Game[] = [
     art: <Doiracha className={ART} />,
   },
   {
+    id: "cholgular",
     href: "/cholgular",
     title: "Sehrli Cholg‘ular",
     subtitle: "Cholg‘uni ovozidan top",
@@ -52,6 +58,7 @@ const GAMES: Game[] = [
     art: <InstrumentIcon id="dutor" className={ART} />,
   },
   {
+    id: "lazgi",
     href: "/lazgi",
     title: "Lazgi raqsi",
     subtitle: "Zarbni tut, raqs boshlansin",
@@ -61,6 +68,7 @@ const GAMES: Game[] = [
     art: <LazgiDancer pose={1} className={ART} />,
   },
   {
+    id: "tanovar",
     href: "/tanovar",
     title: "Tanovar pazli",
     subtitle: "Kuy bo‘laklarini ter",
@@ -77,6 +85,7 @@ const GAMES: Game[] = [
     ),
   },
   {
+    id: "shashmaqom",
     href: "/shashmaqom",
     title: "Shashmaqom Saltanati",
     subtitle: "Olti maqom kalitlari",
@@ -86,6 +95,7 @@ const GAMES: Game[] = [
     art: <KeyIcon color="#b5408a" className="h-16 w-16 sm:h-20 sm:w-20" />,
   },
   {
+    id: "bastakor",
     href: "/bastakor",
     title: "Kichik Bastakor",
     subtitle: "O‘z miksingni yarat",
@@ -130,6 +140,7 @@ export default function GameList() {
   );
   const group = AGE_GROUPS.find((g) => g.id === age) ?? AGE_GROUPS[0];
   const shown = GAMES.filter((g) => fitsAge(g, group));
+  const rewards = useSyncExternalStore(subscribeRewards, readRewards, serverRewards);
 
   return (
     <section
@@ -209,8 +220,11 @@ export default function GameList() {
                   >
                     {g.subtitle}
                   </span>
-                  <span className="mt-auto rounded-full bg-white/25 px-3 py-0.5 text-xs font-black sm:text-sm">
-                    {g.minAge}–{g.maxAge} yosh
+                  <span className={`mt-auto flex flex-wrap items-center gap-2 ${featured ? "" : "justify-center"}`}>
+                    <StarRow count={starsFor(rewards, g.id)} className="h-5 w-5 sm:h-6 sm:w-6" />
+                    <span className="rounded-full bg-white/25 px-3 py-0.5 text-xs font-black sm:text-sm">
+                      {g.minAge}–{g.maxAge} yosh
+                    </span>
                   </span>
                 </span>
                 {featured && (

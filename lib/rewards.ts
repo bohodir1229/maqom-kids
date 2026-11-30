@@ -20,10 +20,14 @@ export const MEDALS: Medal[] = [
   { id: "bastakor", title: "Bastakor medali", game: "Kichik Bastakor", href: "/bastakor", color: "#1f9e96" },
 ];
 
-export type Rewards = { medals: MedalId[]; cards: InstrumentId[]; keys: MaqomId[] };
+/** Har o‘yinda yig‘ilgan yulduzlar (0–3). Jazo yo‘q: har tugatish +1 yulduz. */
+export type Stars = Partial<Record<MedalId, number>>;
+export const MAX_STARS = 3;
+
+export type Rewards = { medals: MedalId[]; cards: InstrumentId[]; keys: MaqomId[]; stars: Stars };
 
 const KEY = "maqom-kids-rewards";
-const EMPTY: Rewards = { medals: [], cards: [], keys: [] };
+const EMPTY: Rewards = { medals: [], cards: [], keys: [], stars: {} };
 
 let cache: Rewards | null = null;
 let cacheRaw: string | null = null;
@@ -37,6 +41,15 @@ export function isCard(v: unknown): v is InstrumentId {
 }
 export function isKey(v: unknown): v is MaqomId {
   return MAQOMS.some((m) => m.id === v);
+}
+
+function cleanStars(v: unknown): Stars {
+  const out: Stars = {};
+  if (!v || typeof v !== "object") return out;
+  for (const [k, n] of Object.entries(v)) {
+    if (isMedal(k) && typeof n === "number") out[k] = Math.max(0, Math.min(MAX_STARS, Math.floor(n)));
+  }
+  return out;
 }
 
 export function readRewards(): Rewards {
@@ -53,6 +66,7 @@ export function readRewards(): Rewards {
       medals: Array.isArray(parsed.medals) ? parsed.medals.filter(isMedal) : [],
       cards: Array.isArray(parsed.cards) ? parsed.cards.filter(isCard) : [],
       keys: Array.isArray(parsed.keys) ? parsed.keys.filter(isKey) : [],
+      stars: cleanStars(parsed.stars),
     };
   } catch {
     cache = EMPTY;
@@ -82,10 +96,23 @@ function save(next: Rewards) {
   listeners.forEach((l) => l());
 }
 
+/** O‘yin tugaganda chaqiriladi: medal (birinchi marta) va +1 yulduz (3 tagacha). */
 export function awardMedal(id: MedalId) {
   const cur = readRewards();
-  if (cur.medals.includes(id)) return;
-  save({ ...cur, medals: [...cur.medals, id] });
+  const have = cur.stars[id] ?? 0;
+  const medals = cur.medals.includes(id) ? cur.medals : [...cur.medals, id];
+  if (medals === cur.medals && have >= MAX_STARS) return;
+  save({ ...cur, medals, stars: { ...cur.stars, [id]: Math.min(MAX_STARS, have + 1) } });
+}
+
+/** O‘yin bo‘yicha yulduzlar. Shashmaqomda har 2 kalit = 1 yulduz. */
+export function starsFor(r: Rewards, id: MedalId): number {
+  if (id === "shashmaqom") return Math.min(MAX_STARS, Math.floor(r.keys.length / 2));
+  return r.stars[id] ?? 0;
+}
+
+export function totalStars(r: Rewards): number {
+  return MEDALS.reduce((sum, m) => sum + starsFor(r, m.id), 0);
 }
 
 export function awardCards(ids: InstrumentId[]) {

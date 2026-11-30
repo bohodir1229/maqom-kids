@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
+import EarnedStars from "@/components/hero/EarnedStars";
 import { BASES, STEPS, TRACKS, getBase, type BaseId, type TrackId } from "@/lib/bastakor";
 import { createMixer, type Mixer } from "@/lib/audio/mixer";
 import { deleteMix, readMixes, saveMix, serverMixes, subscribeMixes, type SavedMix } from "@/lib/mixes";
@@ -181,6 +182,7 @@ export default function Studio() {
           </>
         )}
       </div>
+      {justSaved && <EarnedStars game="bastakor" />}
 
       <section aria-labelledby="saved-title">
         <h2 id="saved-title" className="mb-2 text-xl font-black">Mening mikslarim</h2>

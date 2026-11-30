@@ -2,6 +2,7 @@ import Link from "next/link";
 import IkatBand from "@/components/home/IkatBand";
 import Rosette from "@/components/home/Rosette";
 import GameList from "@/components/home/GameList";
+import HeroBadge from "@/components/hero/HeroBadge";
 import Tanbur from "@/components/mascots/Tanbur";
 import Doiracha from "@/components/mascots/Doiracha";
 import Nay from "@/components/mascots/Nay";
@@ -13,17 +14,22 @@ export default function Home() {
 
       <header className="mx-auto flex w-full max-w-5xl items-center justify-between gap-3 px-4 pt-4">
         <Link href="/" className="flex items-center gap-2">
-          <Rosette className="h-9 w-9" color="#b5408a" />
-          <span className="text-2xl font-black tracking-tight">
+          <Rosette className="h-9 w-9 shrink-0" color="#b5408a" />
+          <span className="text-xl sm:text-2xl font-black tracking-tight">
             Maqom <span className="text-pomegranate">Kids</span>
           </span>
         </Link>
-        <Link
-          href="/yutuqlar"
-          className="whitespace-nowrap rounded-full bg-white px-4 py-2 text-base font-black shadow-[0_4px_0_rgba(42,35,80,0.15)] transition hover:-translate-y-0.5 sm:text-lg"
-        >
-          <span className="text-saffron">★</span> Yutuqlarim
-        </Link>
+        <div className="flex items-center gap-2">
+          <Link
+            href="/yutuqlar"
+            aria-label="Yutuqlarim"
+            className="flex h-12 items-center gap-1 whitespace-nowrap rounded-full bg-white px-3 text-lg font-black shadow-[0_4px_0_rgba(42,35,80,0.15)] transition hover:-translate-y-0.5 sm:px-4"
+          >
+            <MedalIcon />
+            <span className="hidden sm:inline">Yutuqlarim</span>
+          </Link>
+          <HeroBadge />
+        </div>
       </header>
 
       <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 px-4 py-5">
@@ -49,5 +55,15 @@ export default function Home() {
       </footer>
       <IkatBand flip />
     </div>
+  );
+}
+
+function MedalIcon() {
+  return (
+    <svg viewBox="0 0 64 80" className="h-7 w-6" aria-hidden="true">
+      <path d="M18 0 L32 28 L46 0 Z" fill="#cf3b45" />
+      <circle cx="32" cy="50" r="24" fill="#eaa030" stroke="#c9851f" strokeWidth="4" />
+      <circle cx="32" cy="50" r="8" fill="#fff6d8" />
+    </svg>
   );
 }

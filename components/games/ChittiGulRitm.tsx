@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import EarnedStars from "@/components/hero/EarnedStars";
 import { playCheer, playDoira, unlockAudio, type DoiraHit } from "@/lib/audio/sounds";
 import { LEVELS, TEMPOS, extendChain, startChain } from "@/lib/rhythm";
 import { awardMedal } from "@/lib/rewards";
@@ -133,6 +134,7 @@ export default function ChittiGulRitm() {
           <MedalBadge color="#1f9e96" />
           <span className="text-lg font-black">Ritm medali</span>
         </div>
+        <EarnedStars game="ritm" />
         <div className="flex flex-wrap justify-center gap-4">
           <button
             type="button"

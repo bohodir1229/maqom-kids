@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import EarnedStars from "@/components/hero/EarnedStars";
 import { playCheer, playMelody, unlockAudio } from "@/lib/audio/sounds";
 import { PIECE_COLORS, PUZZLE_LEVELS } from "@/lib/tanovar";
 import { awardMedal } from "@/lib/rewards";
@@ -137,6 +138,7 @@ export default function TanovarPuzzle() {
           <MedalBadge color="#1e63b0" />
           <span className="text-lg font-black">Kuy ustasi medali</span>
         </div>
+        <EarnedStars game="tanovar" />
         <div className="flex flex-wrap justify-center gap-4">
           <button
             type="button"

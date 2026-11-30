@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import EarnedStars from "@/components/hero/EarnedStars";
 import { playCheer, playPitch, unlockAudio, type PitchLevel } from "@/lib/audio/sounds";
 import { MELODY, PITCH_LABELS } from "@/lib/boychechak";
 import { awardMedal } from "@/lib/rewards";
@@ -107,6 +108,7 @@ export default function Boychechak() {
         <h2 className="text-4xl font-black text-rishton">Barakalla!</h2>
         <p className="text-xl font-bold">Hamma boychechaklar uyg‘ondi! Siz past va baland ovozni ajratdingiz.</p>
         {garden}
+        <EarnedStars game="boychechak" />
         <div className="flex flex-wrap justify-center gap-4">
           <button
             type="button"

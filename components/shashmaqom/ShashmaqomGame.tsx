@@ -2,6 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
+import EarnedStars from "@/components/hero/EarnedStars";
 import { unlockAudio } from "@/lib/audio/sounds";
 import { MAQOMS, type MaqomId } from "@/lib/maqoms";
 import { awardKey, readRewards, serverRewards, subscribeRewards } from "@/lib/rewards";
@@ -56,6 +57,7 @@ export default function ShashmaqomGame() {
 
       {all && (
         <div className="flex flex-col items-center gap-3">
+          <EarnedStars game="shashmaqom" />
           <div className="flex flex-col items-center rounded-3xl border-4 border-saffron bg-white px-8 py-4">
             <MedalBadge color="#2a2350" />
             <span className="text-lg font-black">Saltanat toji</span>

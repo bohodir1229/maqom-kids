@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import EarnedStars from "@/components/hero/EarnedStars";
 import { INSTRUMENTS, getInstrument, type InstrumentId } from "@/lib/instruments";
 import { makeRounds, type Round } from "@/lib/quiz";
 import { playCheer, playInstrument } from "@/lib/audio/sounds";
@@ -122,6 +123,7 @@ export default function SehrliCholgular() {
             </div>
           ))}
         </div>
+        <EarnedStars game="cholgular" />
         <div className="flex flex-wrap justify-center gap-4">
           <button
             type="button"

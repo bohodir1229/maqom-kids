@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import EarnedStars from "@/components/hero/EarnedStars";
 import { playCheer, playDoira, playPluck, unlockAudio } from "@/lib/audio/sounds";
 import { HIT_WINDOW, LAZGI_PHRASE, LAZGI_STAGES, SLOW_DOWN_AFTER } from "@/lib/lazgi";
 import { awardMedal } from "@/lib/rewards";
@@ -158,6 +159,7 @@ export default function LazgiGame() {
           <MedalBadge color="#eaa030" />
           <span className="text-lg font-black">Lazgi medali</span>
         </div>
+        <EarnedStars game="lazgi" />
         <div className="flex flex-wrap justify-center gap-4">
           <button
             type="button"
