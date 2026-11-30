@@ -4,6 +4,7 @@ import Doiracha from "@/components/mascots/Doiracha";
 import Flower from "@/components/games/Flower";
 import LazgiDancer from "@/components/games/LazgiDancer";
 import PieceArt from "@/components/games/PieceArt";
+import KeyIcon from "@/components/shashmaqom/KeyIcon";
 import type { ReactNode } from "react";
 
 type Game = {
@@ -68,6 +69,17 @@ const GAMES: Game[] = [
     art: (
       <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-pomegranate sm:h-[4.5rem] sm:w-[4.5rem]">
         <PieceArt notes={["D4", "F4", "A4", "G4"]} className="h-10 w-14" />
+      </span>
+    ),
+  },
+  {
+    href: "/shashmaqom",
+    title: "Shashmaqom Saltanati",
+    subtitle: "Olti maqom olamida kalitlarni toping! · 10–14 yosh · Bepul",
+    color: "bg-ink",
+    art: (
+      <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-cream sm:h-[4.5rem] sm:w-[4.5rem]">
+        <KeyIcon color="#b5408a" className="h-11 w-11" />
       </span>
     ),
   },

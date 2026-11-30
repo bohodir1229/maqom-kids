@@ -4,8 +4,9 @@
  * Keyinchalik ota-ona kabineti qo‘shilganda bazaga ko‘chiriladi.
  */
 import { INSTRUMENTS, type InstrumentId } from "@/lib/instruments";
+import { MAQOMS, type MaqomId } from "@/lib/maqoms";
 
-export type MedalId = "cholgular" | "ritm" | "boychechak" | "lazgi" | "tanovar";
+export type MedalId = "cholgular" | "ritm" | "boychechak" | "lazgi" | "tanovar" | "shashmaqom";
 
 export type Medal = { id: MedalId; title: string; game: string; href: string; color: string };
 
@@ -15,12 +16,13 @@ export const MEDALS: Medal[] = [
   { id: "ritm", title: "Ritm medali", game: "Chitti gul: Ritm zanjiri", href: "/ritm", color: "#1f9e96" },
   { id: "lazgi", title: "Lazgi medali", game: "Lazgi sehrli raqsi", href: "/lazgi", color: "#eaa030" },
   { id: "tanovar", title: "Kuy ustasi", game: "Tanovar pazli", href: "/tanovar", color: "#1e63b0" },
+  { id: "shashmaqom", title: "Saltanat toji", game: "Shashmaqom Saltanati", href: "/shashmaqom", color: "#2a2350" },
 ];
 
-export type Rewards = { medals: MedalId[]; cards: InstrumentId[] };
+export type Rewards = { medals: MedalId[]; cards: InstrumentId[]; keys: MaqomId[] };
 
 const KEY = "maqom-kids-rewards";
-const EMPTY: Rewards = { medals: [], cards: [] };
+const EMPTY: Rewards = { medals: [], cards: [], keys: [] };
 
 let cache: Rewards | null = null;
 let cacheRaw: string | null = null;
@@ -31,6 +33,9 @@ function isMedal(v: unknown): v is MedalId {
 }
 function isCard(v: unknown): v is InstrumentId {
   return INSTRUMENTS.some((i) => i.id === v);
+}
+function isKey(v: unknown): v is MaqomId {
+  return MAQOMS.some((m) => m.id === v);
 }
 
 export function readRewards(): Rewards {
@@ -46,6 +51,7 @@ export function readRewards(): Rewards {
     cache = {
       medals: Array.isArray(parsed.medals) ? parsed.medals.filter(isMedal) : [],
       cards: Array.isArray(parsed.cards) ? parsed.cards.filter(isCard) : [],
+      keys: Array.isArray(parsed.keys) ? parsed.keys.filter(isKey) : [],
     };
   } catch {
     cache = EMPTY;
@@ -86,4 +92,13 @@ export function awardCards(ids: InstrumentId[]) {
   const fresh = ids.filter((id) => !cur.cards.includes(id));
   if (fresh.length === 0) return;
   save({ ...cur, cards: [...cur.cards, ...fresh] });
+}
+
+export function awardKey(id: MaqomId) {
+  const cur = readRewards();
+  if (cur.keys.includes(id)) return;
+  const keys = [...cur.keys, id];
+  const medals: MedalId[] =
+    keys.length === MAQOMS.length && !cur.medals.includes("shashmaqom") ? [...cur.medals, "shashmaqom"] : cur.medals;
+  save({ ...cur, keys, medals });
 }
