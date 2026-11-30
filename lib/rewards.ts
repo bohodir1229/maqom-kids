@@ -29,13 +29,13 @@ let cache: Rewards | null = null;
 let cacheRaw: string | null = null;
 const listeners = new Set<() => void>();
 
-function isMedal(v: unknown): v is MedalId {
+export function isMedal(v: unknown): v is MedalId {
   return MEDALS.some((m) => m.id === v);
 }
-function isCard(v: unknown): v is InstrumentId {
+export function isCard(v: unknown): v is InstrumentId {
   return INSTRUMENTS.some((i) => i.id === v);
 }
-function isKey(v: unknown): v is MaqomId {
+export function isKey(v: unknown): v is MaqomId {
   return MAQOMS.some((m) => m.id === v);
 }
 

@@ -47,8 +47,11 @@ export default function Home() {
         <GameList />
       </main>
 
-      <footer className="relative px-4 pb-4 text-center text-sm font-semibold opacity-70">
-        Ota-onalar uchun: bolalardan ism yoki rasm so‘ralmaydi.
+      <footer className="relative flex flex-col items-center gap-2 px-4 pb-4 text-center text-sm font-semibold">
+        <Link href="/kabinet" className="rounded-full bg-white px-4 py-2 font-black shadow-sm">
+          Ota-onalar kabineti
+        </Link>
+        <span className="opacity-70">Bolalardan ism yoki rasm so‘ralmaydi.</span>
       </footer>
       <IkatBand flip />
     </div>
